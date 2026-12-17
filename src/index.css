@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #070709;
+    color: #f4f4f5;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Print optimization for the 3-page BRUTO AJUSTES SENSE E-book */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .ebook-page-print {
+    background: #ffffff !important;
+    color: #09090b !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+    margin-bottom: 0 !important;
+    padding: 24px !important;
+  }
+
+  .ebook-page-print:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .ebook-page-print h2,
+  .ebook-page-print h3,
+  .ebook-page-print h4,
+  .ebook-page-print strong,
+  .ebook-page-print th,
+  .ebook-page-print td {
+    color: #09090b !important;
+  }
+
+  .ebook-page-print p,
+  .ebook-page-print li,
+  .ebook-page-print span {
+    color: #27272a !important;
+  }
+
+  .ebook-page-print .print-accent {
+    color: #dc2626 !important;
+  }
+
+  .ebook-page-print .print-surface {
+    background: #f4f4f5 !important;
+    border-color: #d4d4d8 !important;
+  }
+}
